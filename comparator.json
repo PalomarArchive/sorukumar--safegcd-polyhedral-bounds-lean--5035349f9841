@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SafeGCD.divstep_jsr_upper_bound",
+    "SafeGCD.divstep_jsr_lower_bound",
+    "SafeGCD.divstep_universal_termination",
+    "SafeGCD.divstep_secp256k1_and_p521",
+    "SafeGCD.hddivstep_universal_termination",
+    "SafeGCD.hddivstep_secp256k1_and_p521",
+    "SafeGCD.divstep2_exact_minimax",
+    "SafeGCD.eea_bitWeight_polyhedral_upper_bound",
+    "SafeGCD.eea_secp256k1_exact_and_p521",
+    "SafeGCD.eea_bitWeight_asymptotic_sharpness"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

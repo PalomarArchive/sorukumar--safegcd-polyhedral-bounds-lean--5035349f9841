@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this formalization or paper, please cite it using the metadata below."
+title: "Polyhedral Extremal-Norm Bounds for Constant-Time and Reversible Modular Inversion (Lean 4 Formalization)"
+type: software
+version: "v1.0.0"
+date-released: 2026-12-16
+authors:
+  - family-names: Kumar
+    given-names: Saurabh
+    orcid: "https://orcid.org/0009-0004-7944-3492"
+repository-code: "https://github.com/sorukumar/safegcd-polyhedral-bounds-lean"
+url: "https://sorukumar.com/"
+license: Apache-2.0
+abstract: >-
+  Machine-checked Lean 4 (v4.35.0 + Mathlib) formalization proving ten
+  polyhedral extremal-norm and antinorm worst-case iteration bounds across
+  four constant-time and reversible modular inversion algorithms (standard
+  Bernstein-Yang divsteps, Wuille's half-delta hddivsteps, fused divide-by-4
+  plus-or-minus divstep2, and reversible binary-quotient quantum EEA from
+  arXiv:2607.13816 Appendix A.1), with concrete instantiations for 256-bit
+  (secp256k1) and 521-bit (P-521) prime fields.
+keywords:
+  - SafeGCD
+  - divsteps
+  - hddivsteps
+  - Constant-Time Modular Inversion
+  - Return-Cycle Spectral Radius
+  - Polyhedral Extremal Norm
+  - Quantum Extended Euclidean Algorithm
+  - secp256k1
+  - P-521
+  - Lean 4
+  - Formal Verification
+  - Mathlib
