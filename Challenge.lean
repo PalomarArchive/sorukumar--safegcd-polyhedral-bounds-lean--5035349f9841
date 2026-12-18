@@ -39,23 +39,27 @@ for 256-bit (`secp256k1`) and 521-bit (`P-521`) prime fields:
    (`ESEESASASESASA`) attaining exact eigenvalue `divstepAlpha ^ 14 = (561 + √249185) / 2^15`.
 3. `divstep_universal_termination` — unconditional all-`M` termination and GCD correctness for
    standard `divsteps` (general `k` and parity-sharpened even `k`), improving Bernstein–Yang (2019).
-4. `divstep_secp256k1_and_p521` — concrete `divstep` bounds: `725` steps for `M = 2^256`
-   (`-16` vs. BY19's universal `741`; `1` step above O'Connor's 256-bit Coq bound `724`) and
-   `1474` steps for `M = 2^521` (`-31` vs. BY19's `1505`).
+4. `divstep_secp256k1_and_p521` — concrete `divstep` bounds for odd `f`: `725` steps for
+   `0 ≤ g ≤ f ≤ 2^256` (`-16` vs. BY19's universal `741`; `1` step above O'Connor's 256-bit Coq
+   bound `724`) and `1474` steps for `0 ≤ g ≤ f ≤ 2^521` (`-31` vs. BY19's `1505`).
 5. `hddivstep_universal_termination` — unconditional all-`M` termination and GCD correctness for
    Wuille's half-delta `hddivsteps` at rational rate `3701 / 5000`.
-6. `hddivstep_secp256k1_and_p521` — concrete `hddivstep` bounds: `591` steps for `M = 2^256`
-   (matching `genproofhd.md`; `1` step above O'Connor's 256-bit Coq bound `590`) and `1201` steps
-   for `M = 2^521`.
+6. `hddivstep_secp256k1_and_p521` — concrete `hddivstep` bounds for odd `f`: `591` steps for
+   `0 ≤ g ≤ f ≤ 2^256` (matching `genproofhd.md`; `1` step above O'Connor's 256-bit Coq bound
+   `590`) and `1201` steps for `0 ≤ g ≤ f ≤ 2^521`.
 7. `divstep2_exact_minimax` — exact two-sided minimax bound `2n - 1` iterations (zero gap for
-   every `n ≥ 1`) for `divstep2`, a fused divide-by-4 variant of Brent–Kung (1985) Algorithm PM /
-   Bernstein–Yang (2019, §8.6) `pmdivstep` (`511` for 256-bit, `1041` for 521-bit).
-8. `eea_bitWeight_polyhedral_upper_bound` — 4-row polyhedral antinorm universal bound
-   `2 * eeaLambda ^ W ≤ eeaLambda ^ 2 * p` and `W ≤ ⌈(3 / log₂(2 + √3)) * n⌉` for reversible
-   Proos–Zalka binary-quotient EEA (`arXiv:2607.13816`, Appendix A.1).
-9. `eea_secp256k1_exact_and_p521` — tightened 256-bit bound `W ≤ 404` (`N ≤ 1616`, improving
-   `arXiv:2607.13816`'s `405` / `1620`), tight over all `2x < p < 2^256` with a coprime witness
-   below the `secp256k1` prime, and `P-521` bound `W ≤ 823` (`N ≤ 3292`).
+   every `n ≥ 1`, all odd `f` and `0 ≤ g ≤ f < 2^n`) for `divstep2`, a fused divide-by-4 variant
+   of Brent–Kung (1985) Algorithm PM / Bernstein–Yang (2019, §8.6) `pmdivstep` (`511` exact over
+   `f < 2^256` and an upper bound at the `secp256k1` prime; `1041` over `f < 2^521` and an upper
+   bound at `P-521`).
+8. `eea_bitWeight_polyhedral_upper_bound` — 4-row polyhedral antinorm universal quotient-weight
+   bound `2 * eeaLambda ^ W ≤ eeaLambda ^ 2 * p` and `W ≤ ⌈(3 / log₂(2 + √3)) * n⌉` (implying
+   `N = 4W` steps under the cited four-phase reversible EEA cost model of `arXiv:2607.13816`,
+   Appendix A.1).
+9. `eea_secp256k1_exact_and_p521` — tightened 256-bit quotient-weight bound `W ≤ 404` (implying
+   `N = 4W ≤ 1616` under the cited four-phase cost model, improving `arXiv:2607.13816`'s `405` /
+   `1620`), tight over all `2x < p < 2^256` with a coprime witness below the `secp256k1` prime,
+   and `P-521` quotient-weight bound `W ≤ 823` (implying `N = 4W ≤ 3292` under the cost model).
 10. `eea_bitWeight_asymptotic_sharpness` — infinite coprime alternating-quotient family attaining
     `W = 3k + 2` with `p ≤ (1 + 2 / √3) * (2 + √3)^k`, proving asymptotic sharpness of `3 / log₂(2 + √3)`.
 -/
@@ -168,8 +172,8 @@ theorem divstep_universal_termination (M : ℕ) (hM : 1 ≤ M) (f g : ℤ)
   sorry
 
 /-- **Theorem 4 (Concrete `secp256k1` and `P-521` Bounds for Standard `divsteps`).**
-`725` iterations suffice for all `0 ≤ g ≤ f ≤ 2^256` (`secp256k1`), and `1474` iterations
-suffice for all `0 ≤ g ≤ f ≤ 2^521` (`P-521`). -/
+For all odd `f` and `0 ≤ g ≤ f ≤ 2^256` (`secp256k1`), `725` iterations suffice; for all odd `f`
+and `0 ≤ g ≤ f ≤ 2^521` (`P-521`), `1474` iterations suffice. -/
 theorem divstep_secp256k1_and_p521 :
     (∀ f g : ℤ, Odd f → 0 ≤ g → g ≤ f → f ≤ 2 ^ 256 →
       let res := divstep^[725] (1, f, g)
@@ -190,8 +194,8 @@ theorem hddivstep_universal_termination (M : ℕ) (hM : 1 ≤ M) (f g : ℤ)
   sorry
 
 /-- **Theorem 6 (Concrete `secp256k1` and `P-521` Bounds for `hddivsteps`).**
-`591` iterations suffice for all `0 ≤ g ≤ f ≤ 2^256` (`secp256k1`), and `1201` iterations
-suffice for all `0 ≤ g ≤ f ≤ 2^521` (`P-521`). -/
+For all odd `f` and `0 ≤ g ≤ f ≤ 2^256` (`secp256k1`), `591` iterations suffice; for all odd `f`
+and `0 ≤ g ≤ f ≤ 2^521` (`P-521`), `1201` iterations suffice. -/
 theorem hddivstep_secp256k1_and_p521 :
     (∀ f g : ℤ, Odd f → 0 ≤ g → g ≤ f → f ≤ 2 ^ 256 →
       let res := hddivstep^[591] (1, f, g)
@@ -224,11 +228,13 @@ theorem eea_bitWeight_polyhedral_upper_bound :
       eeaBitWeight p x ≤ Nat.ceil ((3 / Real.logb 2 (2 + Real.sqrt 3)) * (n : ℝ))) := by
   sorry
 
-/-- **Theorem 9 (Exact Minimax 256-Bit Quantum EEA Bound `404` and `P-521` Bound `823`).**
-For all `1 ≤ x` and `2 * x < p < 2^256`, `eeaBitWeight p x ≤ 404` (`N = 4W ≤ 1616`, tightening
-`arXiv:2607.13816`'s `405` / `1620`), and this bound is tight over `p < 2^256`, attained by a
-coprime pair `(p, x)` below the `secp256k1` prime `2^256 - 2^32 - 977`; for `2 * x < p < 2^521`,
-`eeaBitWeight p x ≤ 823` (`N = 4W ≤ 3292`). -/
+/-- **Theorem 9 (Exact Minimax 256-Bit Quantum EEA Quotient-Weight Bound `404` and `P-521` Bound `823`).**
+Lean proves the Euclidean quotient-weight bounds: for all `1 ≤ x` and `2 * x < p < 2^256`,
+`W = eeaBitWeight p x ≤ 404` (implying `N = 4W ≤ 1616` under the cited four-phase reversible EEA
+cost model of `arXiv:2607.13816`, tightening `405` / `1620`), and this bound is tight over
+`p < 2^256`, attained by a coprime pair `(p, x)` below the `secp256k1` prime
+`2^256 - 2^32 - 977`; for `2 * x < p < 2^521`, `W = eeaBitWeight p x ≤ 823` (implying
+`N = 4W ≤ 3292` under the four-phase cost model). -/
 theorem eea_secp256k1_exact_and_p521 :
     (∀ p x : ℕ, 1 ≤ x → 2 * x < p → p < 2 ^ 256 → eeaBitWeight p x ≤ 404) ∧
     (∃ p x : ℕ, Nat.Coprime p x ∧ 1 ≤ x ∧ 2 * x < p ∧

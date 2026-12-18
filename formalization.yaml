@@ -19,28 +19,33 @@ project:
     all-M termination and GCD correctness for integer divsteps (including
     parity-sharpened even-k bounds via δ_k ≡ k + 1 (mod 2)), improving
     Bernstein-Yang Theorem 11.2's universal bound ⌊49b/34⌋ (where
-    b = log₂(f² + 4g²)) to 725 steps for 0 <= g <= f <= 2^256 (-16 vs. BY19's
-    741; 1 step above Russell O'Connor's 256-bit Coq bound 724) and 1474 steps
-    for 0 <= g <= f <= 2^521 (-31 vs. BY19's 1505, matching Wuille's empirical
-    1474); (5)-(6) the first machine-checked universal all-M termination and
-    GCD correctness proof for Wuille's half-delta hddivsteps via a compact
-    52-vertex exact-integer outer polytope at α = 3701/5000 = 0.7402, yielding
-    591 steps for M = 2^256 and 1201 steps for M = 2^521 (reproducing the
-    exact values of genproofhd.md's pen-and-paper all-M formulas and
-    generalizing Russell O'Connor's 256-bit-only Coq proof of 590 to all
-    M >= 1); (7) an exact two-sided minimax iteration bound of 2n - 1 (zero
-    gap for every n >= 1, giving 511 for 256-bit and 1041 for 521-bit moduli)
-    for `divstep2`, a fused divide-by-4 variant of Brent-Kung (1985) Algorithm
-    PM / Bernstein-Yang (2019, §8.6) `pmdivstep`, proved via a squared
-    weighted-box Lyapunov potential and parity invariant; and (8)-(10) a
-    complete formalization and tightening of the 4-row polyhedral antinorm
-    bound of Luo et al. (arXiv:2607.13816, Appendix A.1) for reversible
-    Proos-Zalka binary-quotient EEA (stated for all p with 2x < p, not only
-    prime p), proving 2 * λ_eea^W <= λ_eea^2 * p and
-    W <= ⌈(3 / log₂(2 + √3)) * n⌉ (λ_eea = (2 + √3)^(1/3)), tightening
-    n = 256 from W <= 405 (N <= 1620) to W <= 404 (N <= 1616), tight over all
-    2x < p < 2^256 with a coprime witness strictly below the secp256k1 prime
-    2^256 - 2^32 - 977, proving W <= 823 (N <= 3292) for P-521, and
+    b = log₂(f² + 4g²)) to 725 steps for odd f and 0 <= g <= f <= 2^256
+    (-16 vs. BY19's 741; 1 step above Russell O'Connor's 256-bit Coq bound
+    724) and 1474 steps for odd f and 0 <= g <= f <= 2^521 (-31 vs. BY19's
+    1505, matching Wuille's empirical 1474); (5)-(6) a machine-checked Lean 4
+    universal all-M termination and GCD correctness proof for Wuille's
+    half-delta hddivsteps via a compact 52-vertex exact-integer outer polytope
+    at α = 3701/5000 = 0.7402, yielding 591 steps for odd f and
+    0 <= g <= f <= 2^256 and 1201 steps for odd f and 0 <= g <= f <= 2^521
+    (reproducing the exact values of genproofhd.md's pen-and-paper all-M
+    formulas and extending beyond Russell O'Connor's 256-bit-only Coq proof
+    of 590 to all M >= 1); (7) an exact two-sided minimax iteration bound of
+    2n - 1 (zero gap for every n >= 1, giving 511 as exact over all odd
+    0 <= g <= f < 2^256 and an upper bound at the fixed secp256k1 prime, and
+    1041 over odd 0 <= g <= f < 2^521 and an upper bound at P-521) for
+    `divstep2`, a fused divide-by-4 variant of Brent-Kung (1985) Algorithm PM /
+    Bernstein-Yang (2019, §8.6) `pmdivstep`, proved via a squared weighted-box
+    Lyapunov potential and parity invariant; and (8)-(10) a complete
+    formalization and tightening of the 4-row polyhedral antinorm bound of
+    Luo et al. (arXiv:2607.13816, Appendix A.1) for reversible Proos-Zalka
+    binary-quotient EEA (stated for all p with 2x < p, not only prime p),
+    proving in Lean the Euclidean quotient-weight bounds
+    2 * λ_eea^W <= λ_eea^2 * p and W <= ⌈(3 / log₂(2 + √3)) * n⌉
+    (λ_eea = (2 + √3)^(1/3)), tightening n = 256 to W <= 404 (implying
+    N = 4W <= 1616 under the cited four-phase cost model vs. arXiv:2607.13816's
+    W <= 405 / N <= 1620), tight over all 2x < p < 2^256 with a coprime
+    witness strictly below the secp256k1 prime 2^256 - 2^32 - 977, proving
+    W <= 823 (N = 4W <= 3292 under the four-phase cost model) for P-521, and
     constructing the infinite coprime alternating-quotient family proving
     asymptotic sharpness of 3 / log₂(2 + √3).
   authors:
@@ -50,52 +55,6 @@ project:
   license: "Apache-2.0"
 
 sources:
-  - title: "Polyhedral Extremal-Norm Bounds for Constant-Time and Reversible Modular Inversion (original proofs and Lean 4 formalization)"
-    authors:
-      - "Saurabh Kumar"
-    type: "original-proof"
-    relationship: "other"
-    note: >-
-      Author ORCID: 0009-0004-7944-3492 (GitHub: sorukumar). Original proofs
-      introduced and formalized in this repository: Theorem 1 (exact
-      22/24-vertex algebraic polytope certifying the complex spectral-radius
-      upper bound ‖μ‖ <= α_div^|w| over all δ = 1 return cycles of standard
-      divsteps); Theorems 3-4 (unconditional all-M and parity-sharpened
-      divsteps termination bounds: 725 steps for 2^256 and 1474 steps for
-      2^521, improving BY19's universal ⌊49b/34⌋ bound while noting 725 is 1
-      step above Russell O'Connor's 256-bit Coq proof of 724); Theorems 5-6
-      (compact 52-vertex exact-integer outer polytope certificate at
-      α = 3701/5000 providing the first machine-checked universal all-M proof
-      for hddivsteps, reproducing genproofhd.md's 591 and 1201); Theorem 7
-      (exact two-sided minimax 2n - 1 bound for the fused divide-by-4
-      plus-or-minus variant divstep2 via squared weighted-box potential and
-      parity); and Theorem 9 (tightening arXiv:2607.13816's 256-bit Quantum
-      EEA bound from 405 to W <= 404, tight over all p < 2^256 with a coprime
-      witness below the secp256k1 prime, plus P-521 W <= 823).
-    author_endorsement: "participated"
-  - title: "Bounds on divsteps iterations in safegcd (README.md and genproofhd.md)"
-    authors:
-      - "Pieter Wuille"
-    id: "https://github.com/sipa/safegcd-bounds"
-    type: "website"
-    location: "README.md (divsteps hull formulation, 14-cycle spectral-radius open question, empirical divsteps and hddivsteps bounds) and genproofhd.md (hddivsteps invariant-hull all-M proof)"
-    relationship: "other"
-    note: >-
-      Introduced the half-delta hddivsteps recurrence and a pen-and-paper
-      all-M invariant-hull proof in genproofhd.md (using an algebraic hull
-      with 102 vertices in P_{1/2} and 104 vertices in P_{-1/2} over
-      ℚ(α, √273548757304312537), whose closed forms
-      ⌊(45907 log₂ M + 30179)/19929⌋ and ⌊(45907 log₂ M + 26313)/19929⌋
-      evaluate to 591 at 2^256 and 1201 at 2^521). Theorems 5-6 provide the
-      first machine-checked all-M proof reproducing 591 and 1201 using our
-      compact 52-vertex pure-integer outer polytope at α = 3701/5000.
-      README.md also asked whether the 14-cycle spectral radius is maximal
-      over N-step return cycles (answered by Theorems 1-2) and reported the
-      empirical divsteps formula
-      max(2⌊(2455 log₂ M + 1402)/1736⌋, 2⌊(2455 log₂ M + 1676)/1736⌋ - 1)
-      giving 724 at 2^256 and 1474 at 2^521 (computationally verified for
-      M <= 2^6606).
-    author_endorsement: "not-contacted"
   - title: "Fast constant-time gcd computation and modular inversion"
     authors:
       - "Daniel J. Bernstein"
@@ -103,15 +62,43 @@ sources:
     id: "https://eprint.iacr.org/2019/266"
     type: "paper"
     location: "IACR TCHES 2019(3), 340-398, Section 8.6, Theorem 11.2, and Appendix F.1"
-    relationship: "other"
+    relationship: "formalizes"
     note: >-
       Introduced constant-time divsteps, identified the 14-step return cycle
       with spectral radius (561 + √249185)/2^15 in Appendix F.1 (formalized
       in Theorem 2), proved the universal all-M bound ⌊49b/34⌋ where
-      b = log₂(f² + 4g²) in Theorem 11.2 (741 steps for 0 <= g <= f <= 2^256,
-      1505 for 2^521; restated with improved constants in Theorems 3-4), and
-      described the plus-or-minus variant pmdivstep in Section 8.6 (related to
-      the fused divide-by-4 divstep2 analyzed in Theorem 7).
+      b = log₂(f² + 4g²) in Theorem 11.2 (741 steps for odd f, 0 <= g <= f <= 2^256;
+      1505 for 2^521), and described the plus-or-minus variant pmdivstep in
+      Section 8.6. Original contributions in this repository relative to
+      BY19: Theorem 1 certifies the return-cycle spectral-radius upper bound
+      via a 22/24-vertex algebraic polytope; Theorems 3-4 improve the all-M
+      divsteps termination bounds to 725 (odd f, 0 <= g <= f <= 2^256) and 1474
+      (odd f, 0 <= g <= f <= 2^521); and Theorem 7 establishes the exact
+      two-sided minimax 2n - 1 bound for the fused divide-by-4 variant divstep2.
+    author_endorsement: "not-contacted"
+  - title: "Bounds on divsteps iterations in safegcd (README.md and genproofhd.md)"
+    authors:
+      - "Pieter Wuille"
+    id: "https://github.com/sipa/safegcd-bounds"
+    type: "other"
+    location: "README.md (divsteps hull formulation, 14-cycle spectral-radius open question, empirical divsteps and hddivsteps bounds) and genproofhd.md (hddivsteps invariant-hull all-M proof)"
+    relationship: "formalizes"
+    note: >-
+      Introduced the half-delta hddivsteps recurrence and a pen-and-paper
+      all-M invariant-hull proof in genproofhd.md (using an algebraic hull
+      with 102 vertices in P_{1/2} and 104 vertices in P_{-1/2} over
+      ℚ(α, √273548757304312537), whose closed forms
+      ⌊(45907 log₂ M + 30179)/19929⌋ and ⌊(45907 log₂ M + 26313)/19929⌋
+      evaluate to 591 at 2^256 and 1201 at 2^521). Theorems 5-6 formalize and
+      machine-check these all-M termination bounds (591 for odd f,
+      0 <= g <= f <= 2^256 and 1201 for odd f, 0 <= g <= f <= 2^521) via a
+      compact 52-vertex pure-integer outer polytope at α = 3701/5000.
+      README.md also asked whether the 14-cycle spectral radius is maximal
+      over N-step return cycles (answered in Theorems 1-2) and reported the
+      empirical divsteps formula
+      max(2⌊(2455 log₂ M + 1402)/1736⌋, 2⌊(2455 log₂ M + 1676)/1736⌋ - 1)
+      giving 724 at 2^256 and 1474 at 2^521 (computationally verified for
+      M <= 2^6606).
     author_endorsement: "not-contacted"
   - title: "Quantum Algorithm for Elliptic Curve Discrete Logarithms with Space-Efficient Point Addition"
     authors:
@@ -126,15 +113,19 @@ sources:
     id: "arXiv:2607.13816"
     type: "paper"
     location: "Appendix A.1 (Upper and lower bounds on the step count N of the four-phase reversible EEA)"
-    relationship: "other"
+    relationship: "adapts"
     note: >-
       Introduced the 4-row polyhedral antinorm F(a, b) = min_j u_j · (a, b)
-      over λ = (2 + √3)^(1/3) proving N <= 4 * ⌈(3 / log₂(2 + √3)) * n⌉ and
-      the alternating-quotient (1, 2) asymptotic sharpness sequence. Theorems
-      8 and 10 formalize Appendix A.1 completely in Lean 4 (stated for all p
-      with 2x < p, not only prime p), and Theorem 9 tightens its n = 256
-      bound from W <= 405 (N <= 1620) to W <= 404 (N <= 1616), tight over all
-      p < 2^256 with a coprime witness below the secp256k1 prime.
+      over λ = (2 + √3)^(1/3) proving N <= 4 * ⌈(3 / log₂(2 + √3)) * n⌉ under
+      their four-phase reversible EEA cost model N = 4W and an alternating-quotient
+      (1, 2) asymptotic sharpness sequence. Theorems 8 and 10 formalize Appendix
+      A.1 in Lean 4 in terms of the quotient-weight W = eeaBitWeight p x
+      (stated for all p with 2x < p, not only prime p, and using quotient
+      sequence [2, (1, 2)^k] with W = 3k + 2 in Thm 10), and Theorem 9 tightens
+      the n = 256 quotient-weight bound from W <= 405 to W <= 404 (implying
+      N = 4W <= 1616 vs. 1620 under the four-phase cost model), tight over all
+      p < 2^256 with a coprime witness below the secp256k1 prime, plus
+      W <= 823 (N = 4W <= 3292 under the model) for P-521.
     author_endorsement: "not-contacted"
   - title: "A systolic VLSI array for integer GCD computation"
     authors:
